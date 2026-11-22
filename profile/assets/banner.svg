@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1280" height="320" viewBox="0 0 1280 320" role="img" aria-labelledby="title desc">
   <title id="title">BootCampEW — Infection QA</title>
-  <desc id="desc">Guideline search, evidence review, and clinical decision support research.</desc>
+  <desc id="desc">Infectious disease guideline QA, MongoDB file storage, and verbatim evidence review.</desc>
   <defs>
     <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
       <stop offset="0" stop-color="#0b172b"/>
@@ -20,14 +20,14 @@
   <g font-family="Arial, Helvetica, sans-serif">
     <text x="65" y="61" fill="#a9c5d3" font-size="16" font-weight="700" letter-spacing="3">BOOTCAMPEW</text>
     <text x="48" y="145" fill="#f4f9ff" font-size="66" font-weight="700" letter-spacing="-2">Infection QA</text>
-    <text x="51" y="187" fill="#bad1de" font-size="21">Guidelines into context. Evidence for better decisions.</text>
+    <text x="51" y="187" fill="#bad1de" font-size="21">Guidelines into context. Verbatim evidence for every answer.</text>
     <g font-size="13" font-weight="700" letter-spacing="1.5" fill="#bff6ea">
-      <rect x="50" y="230" width="79" height="30" rx="15" fill="#ffffff" fill-opacity=".07" stroke="#ffffff" stroke-opacity=".12"/>
-      <text x="89" y="250" text-anchor="middle">RAG</text>
-      <rect x="140" y="230" width="91" height="30" rx="15" fill="#ffffff" fill-opacity=".07" stroke="#ffffff" stroke-opacity=".12"/>
-      <text x="185" y="250" text-anchor="middle">CDSS</text>
-      <rect x="242" y="230" width="219" height="30" rx="15" fill="#ffffff" fill-opacity=".07" stroke="#ffffff" stroke-opacity=".12"/>
-      <text x="351" y="250" text-anchor="middle">GUIDELINE SEARCH</text>
+      <rect x="50" y="230" width="126" height="30" rx="15" fill="#ffffff" fill-opacity=".07" stroke="#ffffff" stroke-opacity=".12"/>
+      <text x="113" y="250" text-anchor="middle">MONGODB</text>
+      <rect x="188" y="230" width="158" height="30" rx="15" fill="#ffffff" fill-opacity=".07" stroke="#ffffff" stroke-opacity=".12"/>
+      <text x="267" y="250" text-anchor="middle">HYBRID RAG</text>
+      <rect x="358" y="230" width="219" height="30" rx="15" fill="#ffffff" fill-opacity=".07" stroke="#ffffff" stroke-opacity=".12"/>
+      <text x="467.5" y="250" text-anchor="middle">GUIDELINE SEARCH</text>
     </g>
     <g transform="translate(905 42)">
       <circle cx="141" cy="117" r="108" fill="none" stroke="#7ed9d2" stroke-opacity=".12"/>
