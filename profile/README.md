@@ -1,55 +1,54 @@
-# Infection QA
+<div align="center">
 
-## 법정감염병 관리지침에서 답과 근거 찾기
+<img src="https://raw.githubusercontent.com/BootCampEW/.github/main/profile/assets/banner.svg" alt="BootCampEW · Infection QA" width="100%" />
 
-감염병 대응 업무 중 신고기한이나 격리 기준이 궁금할 때 질문하세요. 답변의 출처를 열면 질병관리청 지침의 해당 페이지에서 기준과 적용 조건을 확인할 수 있습니다.
+<h1>Infection QA</h1>
 
-**[챗봇 열기 →](http://10.174.96.95:28000/)** · 내부망 접속용
+<p><strong>법정감염병 관리지침 검색 챗봇</strong><br/>질문을 입력하면 답변의 근거가 된 지침 페이지까지 확인할 수 있습니다.</p>
 
-접속 주소는 `http://10.174.96.95:28000/`입니다. 이 서버에 접근할 수 있는 네트워크에서 이용하세요.
+<p><a href="http://10.174.96.95:28000/"><img alt="챗봇 열기 · 내부망" src="https://img.shields.io/badge/챗봇_열기-내부망_접속-007F79?style=for-the-badge" /></a></p>
 
-### 이용 방법
+<p><img alt="React" src="https://img.shields.io/badge/React-176579?style=flat-square&amp;logo=react&amp;logoColor=white" /> <img alt="FastAPI" src="https://img.shields.io/badge/FastAPI-007D72?style=flat-square&amp;logo=fastapi&amp;logoColor=white" /> <img alt="MongoDB" src="https://img.shields.io/badge/MongoDB-226842?style=flat-square&amp;logo=mongodb&amp;logoColor=white" /> <img alt="Gemini" src="https://img.shields.io/badge/Gemini-51468C?style=flat-square&amp;logo=googlegemini&amp;logoColor=white" /></p>
 
-1. **질문하기** — 예를 들어 “홍역의 신고기한은 어떻게 되나요?”처럼 감염병 이름과 궁금한 기준을 함께 입력합니다.
-2. **출처 확인하기** — 답변에 표시된 지침의 이름과 버전을 확인합니다.
-3. **원문 읽기** — 출처 링크를 열어 해당 페이지의 문구와 적용 조건을 확인합니다.
+<p><a href="#서비스-이용">서비스 이용</a>　·　<a href="#시스템-구조">시스템 구조</a>　·　<a href="#기술-스택">기술 스택</a>　·　<a href="#팀-구성">팀 구성</a></p>
 
-> 감염병 관리지침 내용을 조회·안내하는 참고 서비스입니다. 환자 개인에 대한 임상 진단·감별·처방이나 의료진의 의학적 판단을 대신하지 않습니다. 질문에는 개인을 식별할 수 있는 정보를 입력하지 마세요.
+</div>
 
 ---
 
-## 프로젝트와 개발팀
+## 서비스 이용
 
-국립부경대학교 2026학년도 2학기 AI 부트캠프 팀 **BootCampEW**가 [부산광역시 감염병관리지원단](https://www.busancidc.or.kr/)의 의뢰로 개발했습니다.
+**2026-2 국립부경대학교 AI 부트캠프 · BootCampEW**  
+[부산광역시 감염병관리지원단](https://www.busancidc.or.kr/)의 의뢰로 개발했습니다. 신고기한이나 격리 기준처럼 원문 확인이 필요한 질문을 다룹니다.
 
-| 역할 | 담당 |
-| :--- | :--- |
-| **Backend (BE)** | 김지우, 장재원 |
-| **Frontend (FE)** | 라현준, 전서영 |
-| **Project Manager (PM)** | 장재원 |
-| **멘토** | 홍성석 |
+| ① 질문 입력 | ② 답변과 출처 확인 | ③ 지침 원문 열기 |
+| :--- | :--- | :--- |
+| “홍역의 신고기한은 어떻게 되나요?”처럼 감염병과 궁금한 기준을 입력합니다. | 답변 아래에서 지침 이름과 버전, 인용 페이지를 확인합니다. | 출처 링크를 눌러 해당 페이지의 문구와 적용 조건을 읽습니다. |
 
-## 개발 자료
+**[챗봇 열기](http://10.174.96.95:28000/)** · `http://10.174.96.95:28000/` · 서버에 접근 가능한 내부망에서 이용하세요.
+
+> 감염병 관리지침 내용을 조회·안내하는 참고 서비스입니다. 환자 개인에 대한 임상 진단·감별·처방이나 의료진의 의학적 판단을 대신하지 않습니다. 질문에는 개인을 식별할 수 있는 정보를 입력하지 마세요.
+
+## 시스템 구조
+
+질문이 들어오면 FastAPI가 현행 지침에서 관련 문구를 찾고, Gemini가 그 내용을 바탕으로 답변을 작성합니다. 사용자는 답변에서 인용한 페이지를 직접 열 수 있습니다.
+
+```mermaid
+flowchart TD
+    U["React · 질문 입력"] --> A["FastAPI · 지침 검색"]
+    D[("MongoDB · 현행 지침")] --> A
+    A --> G["Gemini · 근거 기반 답변"]
+    G --> R["답변과 출처 표시"]
+    R --> P["지침 원문 페이지"]
+    F[("GridFS · 파일 번들")] --> P
+    classDef ui fill:#123B4A,stroke:#65C9BB,color:#FFFFFF
+    classDef data fill:#EEF8F5,stroke:#287B70,color:#123B37
+    class U,R,P ui
+    class D,F data
+```
 
 <details>
-<summary>주요 기능</summary>
-
-## 주요 기능
-
-| 기능 | 구현 내용 |
-| :--- | :--- |
-| **현행 지침 원문 기반 안내** | MongoDB 다단계 검색(법정감염병 명칭·급수·토큰/BM25·표 우선)과 선택적 Jina 임베딩 RRF 보조, 페이지 원문(`guideline_pages`) 확장을 결합해 Gemini가 지침 원문 기준으로 답변 생성 |
-| **페이지 단위 원문 HTML 근거 확인** | 답변마다 문서명·버전·근거 페이지(`#page-N`) 출처를 제공하고, GridFS 및 파일 번들에서 서빙되는 페이지 보존 HTML을 새 탭에서 열람 |
-| **실시간 스트리밍 · 대화 문맥 관리** | SSE(`/api/query/stream`)로 답변과 검증된 출처를 실시간 전달하며, MongoDB `conversations`(24시간 TTL, 미연결 시 SQLite 폴백)로 세션 대화 문맥 유지 및 초기화 지원 |
-| **관리자 지침 등록 · 원자적 개정 (`/admin`)** | 관리자 인증 후 PDF·HWPX·HTML·TXT·MD 파일(최대 50MB)을 검증·파싱(PyMuPDF 등)·HTML 변환·청킹해 저장하고, 적재가 모두 성공한 경우에만 현행 버전(`current_version_id`)을 전환하며 실패 시 기존 현행본 유지 |
-| **원시 자료 파일화 · 동기화 및 설정 관리** | 원시 지침 ZIP을 버전별 파일 번들로 빌드·동기화(`POST /api/admin/sync-files` 및 CLI)하며, 허용된 Gemini 모델·`temperature` 설정과 개정 이력을 MongoDB(`system_settings`, `guideline_versions`)로 관리 |
-
-답변 생성 시에는 공식 감염병 명칭·법정 급수·신고기한·격리 기준·법적 근거 조항을 지침 원문에 적힌 그대로 인용하도록 제한하며, 근거가 부족한 항목은 임의로 추측하지 않고 확인 불가로 안내합니다.
-
-</details>
-
-<details>
-<summary>시스템 아키텍처와 기술 스택</summary>
+<summary>질문 처리 · 지침 개정 상세 구조</summary>
 
 ## 시스템 아키텍처
 
@@ -110,6 +109,25 @@ flowchart TB
 
 답변 생성에 필요한 질문·최근 대화·검색된 지침 근거 본문은 외부 Gemini API에 전달됩니다. 구성도는 컴포넌트 사이의 논리적 관계를 나타내며, 특정 장비·내부 주소·포트·프록시 배치를 가정한 배포도는 아닙니다.
 
+</details>
+
+<details>
+<summary>기능별 구현 내용</summary>
+
+## 주요 기능
+
+| 기능 | 구현 내용 |
+| :--- | :--- |
+| **현행 지침 원문 기반 안내** | MongoDB 다단계 검색(법정감염병 명칭·급수·토큰/BM25·표 우선)과 선택적 Jina 임베딩 RRF 보조, 페이지 원문(`guideline_pages`) 확장을 결합해 Gemini가 지침 원문 기준으로 답변 생성 |
+| **페이지 단위 원문 HTML 근거 확인** | 답변마다 문서명·버전·근거 페이지(`#page-N`) 출처를 제공하고, GridFS 및 파일 번들에서 서빙되는 페이지 보존 HTML을 새 탭에서 열람 |
+| **실시간 스트리밍 · 대화 문맥 관리** | SSE(`/api/query/stream`)로 답변과 검증된 출처를 실시간 전달하며, MongoDB `conversations`(24시간 TTL, 미연결 시 SQLite 폴백)로 세션 대화 문맥 유지 및 초기화 지원 |
+| **관리자 지침 등록 · 원자적 개정 (`/admin`)** | 관리자 인증 후 PDF·HWPX·HTML·TXT·MD 파일(최대 50MB)을 검증·파싱(PyMuPDF 등)·HTML 변환·청킹해 저장하고, 적재가 모두 성공한 경우에만 현행 버전(`current_version_id`)을 전환하며 실패 시 기존 현행본 유지 |
+| **원시 자료 파일화 · 동기화 및 설정 관리** | 원시 지침 ZIP을 버전별 파일 번들로 빌드·동기화(`POST /api/admin/sync-files` 및 CLI)하며, 허용된 Gemini 모델·`temperature` 설정과 개정 이력을 MongoDB(`system_settings`, `guideline_versions`)로 관리 |
+
+답변 생성 시에는 공식 감염병 명칭·법정 급수·신고기한·격리 기준·법적 근거 조항을 지침 원문에 적힌 그대로 인용하도록 제한하며, 근거가 부족한 항목은 임의로 추측하지 않고 확인 불가로 안내합니다.
+
+</details>
+
 ## 기술 스택
 
 | 영역 | 기술 |
@@ -121,7 +139,16 @@ flowchart TB
 | **접속 · 실행 구성** | ngrok, Docker Compose, Nginx |
 | **검증 도구** | pytest, oxlint, GitHub Actions |
 
-</details>
+## 팀 구성
+
+| 역할 | 담당 |
+| :--- | :--- |
+| **Backend (BE)** | 김지우, 장재원 |
+| **Frontend (FE)** | 라현준, 전서영 |
+| **Project Manager (PM)** | 장재원 |
+| **멘토** | 홍성석 |
+
+## 저장소와 개발 기록
 
 <details>
 <summary>저장소와 문서</summary>
